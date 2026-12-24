@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "incremental-model-runner"
+version = "0.1.0"
+description = "A small dbt-style runner on DuckDB: SQL models with refs, a DAG, full and incremental runs with a watermark, and data tests."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["duckdb>=1.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+imr = "imr.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["imr*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
